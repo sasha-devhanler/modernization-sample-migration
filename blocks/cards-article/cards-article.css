@@ -1,0 +1,85 @@
+/* cards-article: related-content teaser row (source: .container-teaser-bottom .article-teaser) */
+
+/* mobile (source col-xs-6): 2 per row, 10px inset per column, rows abut */
+.cards-article ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cards-article li {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0 10px;
+}
+
+.cards-article p {
+  margin: 0;
+}
+
+/* thumbnail: 280x180 landscape, 9px below before the title */
+.cards-article .cards-article-card-image {
+  line-height: 0;
+  padding-bottom: 9px;
+}
+
+.cards-article .cards-article-card-image a {
+  display: block;
+}
+
+.cards-article .cards-article-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 14 / 9;
+  object-fit: cover;
+}
+
+/* title link */
+.cards-article .cards-article-card-body {
+  color: var(--text-color);
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
+  letter-spacing: var(--body-letter-spacing);
+}
+
+.cards-article .cards-article-card-body a:any-link {
+  position: relative;
+  color: var(--brand-primary);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-decoration: none;
+}
+
+/* red accent bar under the title; grows to the title width on card hover */
+.cards-article .cards-article-card-body a:any-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 83px;
+  height: 2px;
+  background: var(--brand-accent);
+}
+
+.cards-article li:hover .cards-article-card-body a:any-link,
+.cards-article li:focus-within .cards-article-card-body a:any-link {
+  color: var(--brand-primary);
+}
+
+.cards-article li:hover .cards-article-card-body a:any-link::after,
+.cards-article li:focus-within .cards-article-card-body a:any-link::after {
+  width: calc(100% - 10px);
+  transition: 0.5s width ease-out;
+}
+
+/* desktop (source col-md-3): 4 per row */
+@media (width >= 900px) {
+  .cards-article ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

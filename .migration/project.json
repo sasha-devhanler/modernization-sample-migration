@@ -1,0 +1,11 @@
+{
+  "type": "da",
+  "sites": {
+    "modernization-sample-migration": {
+      "previewOrg": "sasha-devhanler",
+      "previewSite": "modernization-sample-migration",
+      "contentHostUrl": "https://content.da.live/sasha-devhanler/modernization-sample-migration/",
+      "libraryUrl": "https://main--sta-boilerplate--aemdemos.aem.page/tools/sidekick/library.json"
+    }
+  }
+}

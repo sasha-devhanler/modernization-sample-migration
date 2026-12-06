@@ -1,0 +1,112 @@
+/* full-bleed: the hero spans the viewport on the source */
+main > .section > .hero-ring-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+/* mobile: photo on top, ring below it; source clips the slide at 150vw */
+.hero-ring {
+  position: relative;
+  height: 150vw;
+  overflow: hidden;
+}
+
+.hero-ring .hero-ring-background picture,
+.hero-ring .hero-ring-background img {
+  display: block;
+  width: 100%;
+}
+
+.hero-ring .hero-ring-background img {
+  aspect-ratio: 390 / 247;
+  object-fit: cover;
+
+  /* the subject sits in the left third of the wide photo */
+  object-position: 0 50%;
+}
+
+.hero-ring .hero-ring-content {
+  position: relative;
+  display: grid;
+  aspect-ratio: 1 / 1;
+  margin: 20px 5.615% 0;
+}
+
+.hero-ring .hero-ring-ring,
+.hero-ring .hero-ring-text {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.hero-ring .hero-ring-ring picture,
+.hero-ring .hero-ring-ring img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-ring .hero-ring-ring img {
+  object-fit: contain;
+}
+
+/* text sits inside the white centre of the ring */
+.hero-ring .hero-ring-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 24.5%;
+  text-align: center;
+}
+
+.hero-ring .hero-ring-text h1 {
+  margin: 0 0 10px;
+}
+
+.hero-ring .hero-ring-text .hero-ring-dot {
+  color: var(--brand-accent);
+  font-weight: 500;
+}
+
+.hero-ring .hero-ring-text p {
+  margin: 0;
+}
+
+.hero-ring.hero-ring-no-background {
+  height: auto;
+}
+
+.hero-ring.hero-ring-no-background .hero-ring-content {
+  margin-top: 0;
+}
+
+@media (width >= 900px) {
+  /* desktop: photo at its natural ratio, ring overlaid on the right */
+  .hero-ring {
+    height: auto;
+    margin-bottom: 16px;
+  }
+
+  .hero-ring .hero-ring-background img {
+    aspect-ratio: auto;
+    height: auto;
+  }
+
+  .hero-ring .hero-ring-content {
+    position: absolute;
+    top: 17.5vw;
+    left: 50%;
+    width: 46%;
+    margin: 0;
+    transform: translateY(-50%);
+  }
+
+  .hero-ring .hero-ring-text {
+    margin: 10% 25%;
+  }
+
+  .hero-ring.hero-ring-no-background {
+    min-height: 35vw;
+  }
+}

@@ -1,0 +1,93 @@
+/* columns-media: text + illustration (source .box.out-of-box-image)
+ * Section background/padding come from .section.light-grey (40px 0).
+ * Vertical offsets below are the source offsets minus that 40px section padding.
+ */
+
+/* mobile: illustration first (source mb-first), centered copy */
+.columns-media > div {
+  display: flex;
+  flex-direction: column;
+
+  /* source band ends at the block bottom: cancel the section's 40px bottom padding */
+  margin-bottom: -40px;
+}
+
+.columns-media .columns-media-img-col {
+  order: -1;
+  padding-top: 8px;
+}
+
+.columns-media picture {
+  display: block;
+}
+
+.columns-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.columns-media .columns-media-text-col {
+  text-align: center;
+}
+
+.columns-media .columns-media-text-col h2,
+.columns-media .columns-media-text-col p {
+  max-width: 475px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.columns-media .columns-media-text-col h2 {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.columns-media .columns-media-text-col p {
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+
+/* source sup: no line-box growth */
+.columns-media sup {
+  position: relative;
+  top: -0.5em;
+  font-size: 75%;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+/* trailing "?" of the headline is red on the source (span.red-dot) */
+.columns-media .columns-media-accent {
+  color: var(--brand-accent);
+  font-weight: 500;
+}
+
+@media (width >= 900px) {
+  .columns-media > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .columns-media .columns-media-img-col {
+    order: 0;
+
+    /* source: 48px top padding; image ends 9px above the band bottom */
+    padding-top: 8px;
+    padding-bottom: 9px;
+  }
+
+  .columns-media img {
+    width: auto;
+    max-width: 100%;
+  }
+
+  /* source: col-lg-4 offset-2 -> 480px column ending at the page centre */
+  .columns-media .columns-media-text-col {
+    box-sizing: border-box;
+    margin-top: 60px;
+    padding-left: max(0px, calc(100% - 480px));
+    text-align: left;
+  }
+}

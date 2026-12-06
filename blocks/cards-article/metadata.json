@@ -1,0 +1,27 @@
+{
+  "variantName": "cards-article",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "New variant (no existing variants in blocks/): Landscape article thumbnails (280x180) with link text below, 4-up row",
+  "contentPattern": "Dynamic list of teasers, each linking to an article detail page.",
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.otrivin.co.in/",
+  "blockStructure": {
+    "source": "get_block_details /block-collection/cards",
+    "rows": [
+      [
+        "cards"
+      ],
+      [
+        "Image (linked)",
+        "Title (heading or link text) linked to detail page"
+      ],
+      [
+        "...one row per card"
+      ]
+    ]
+  },
+  "usage": "Row of article teasers: landscape thumbnail with the article title linked below. One row per card: image cell, title/link cell.",
+  "reuseGuidance": "Use for related-content or article lists. For product packshots use cards-product."
+}

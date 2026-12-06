@@ -1,0 +1,26 @@
+{
+  "variantName": "hero-ring",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "New variant (no existing variants in blocks/): Photo background with a circular gradient ring overlay framing centered headline and CTA",
+  "contentPattern": "Prominent photo background with headline and CTA; carousel has only one slide, so a hero (photo background belongs to the block, section not colored). Ring graphic kept as a second image in the content cell.",
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.otrivin.co.in/",
+  "blockStructure": {
+    "source": "get_block_details /block-collection/hero",
+    "rows": [
+      [
+        "hero"
+      ],
+      [
+        "Background image (sky/woman photo)"
+      ],
+      [
+        "Ring image, H1 'Otrivin helps you breathe your best.', CTA link 'Explore'"
+      ]
+    ]
+  },
+  "usage": "Top-of-page hero with a full-bleed background photo and a circular ring graphic that frames the H1 and a single CTA. Row 1: background image. Row 2: ring image, heading, optional text, CTA link.",
+  "reuseGuidance": "Use for campaign/home heroes with a framed headline. For a plain photo hero without a ring graphic use hero."
+}

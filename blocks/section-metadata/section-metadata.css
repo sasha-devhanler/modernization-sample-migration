@@ -1,0 +1,4 @@
+/* section-metadata is consumed by its JS (applies styles to the section) and removed */
+.section-metadata {
+  display: none;
+}

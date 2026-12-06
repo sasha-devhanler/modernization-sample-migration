@@ -1,0 +1,109 @@
+{
+  "metadata": {
+    "projectType": "da"
+  },
+  "templates": [
+    {
+      "name": "home",
+      "urls": [
+        "https://www.otrivin.co.in/"
+      ],
+      "representativeUrl": "https://www.otrivin.co.in/",
+      "description": "Otrivin India homepage: ring hero, product range cards, blocked-nose columns, references and related article cards",
+      "urlPattern": "/",
+      "blocks": [
+        {
+          "name": "hero-ring",
+          "instances": [
+            ".carousel.carousel-image-ring"
+          ]
+        },
+        {
+          "name": "cards-product",
+          "instances": [
+            ".notIndexableBox"
+          ]
+        },
+        {
+          "name": "columns-media",
+          "instances": [
+            ".box.out-of-box-image"
+          ]
+        },
+        {
+          "name": "cards-article",
+          "instances": [
+            ".container-teaser-bottom"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "section-1",
+          "name": "Hero",
+          "selector": [
+            ".carousel.carousel-image-ring"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-ring"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-2",
+          "name": "Product range",
+          "selector": [
+            ".notIndexableBox"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-product"
+          ],
+          "defaultContent": [
+            ".notIndexableBox .richTextEnhanced.padding-xlarge-half-top.first",
+            ".notIndexableBox + .richTextEnhanced"
+          ]
+        },
+        {
+          "id": "section-3",
+          "name": "Blocked nose",
+          "selector": [
+            ".box.out-of-box-image"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-4",
+          "name": "References",
+          "selector": [
+            ".richTextEnhanced.references"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            ".richTextEnhanced.references .richText-content"
+          ]
+        },
+        {
+          "id": "section-5",
+          "name": "Related content",
+          "selector": [
+            ".Content.paragraphSystem > .box.container-inner:has(.container-teaser-bottom)"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-article"
+          ],
+          "defaultContent": [
+            ".box.container-inner:has(.container-teaser-bottom) > .component-content > .paragraphSystem > .richText"
+          ]
+        }
+      ]
+    }
+  ]
+}

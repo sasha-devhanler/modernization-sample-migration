@@ -1,20 +1,177 @@
+/* Footer: mobile-first base, desktop enhancements at 900px */
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  padding: 0;
+  background-color: transparent;
 }
 
-footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+footer .footer {
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 28px;
+  letter-spacing: 0.6px;
+  color: #fff;
 }
 
-footer .footer p {
+/* curved top edge above the brand band */
+footer .footer::before {
+  content: '';
+  display: block;
+  height: 60px;
+  margin-bottom: -1px;
+  background-image: radial-gradient(100% 135px at 50% 115px, var(--brand-primary) 74%, rgb(255 255 255 / 0%) 75%);
+}
+
+footer .footer .footer-band {
+  background-color: var(--brand-primary);
+}
+
+footer .footer .footer-inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+/* each authored section is its own formatting context (no margin collapse between bands) */
+footer .footer .footer-section {
+  display: flow-root;
+}
+
+footer .footer .footer-section p {
   margin: 0;
 }
 
+/* brand / logo */
+footer .footer .footer-brand {
+  text-align: center;
+}
+
+/* logo link: no hover color (beats global a:hover by specificity) */
+footer .footer .footer-brand a {
+  color: inherit;
+}
+
+/* block layout + baseline-descent offset: same box height in standards and quirks mode */
+footer .footer .footer-brand img {
+  display: block;
+  margin: 0 auto 9px;
+  width: 72px;
+  min-width: 72px;
+  min-height: 32px;
+  height: auto;
+  max-width: 100%;
+}
+
+/* link row */
+footer .footer .footer-links {
+  padding: 0 15px;
+  text-align: center;
+}
+
+footer .footer .footer-links ul {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 16px 0;
+  padding: 24px 0 0;
+  list-style: none;
+  font-size: 16px;
+}
+
+footer .footer .footer-links li {
+  margin: 0;
+  padding-top: 24px;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+footer .footer .footer-links a {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.19;
+  letter-spacing: 0.6px;
+  color: #fff;
+  text-decoration: none;
+}
+
+footer .footer .footer-links a:hover,
+footer .footer .footer-links a:focus {
+  border-bottom: 2px solid #fff;
+  padding-bottom: 2px;
+}
+
+footer .footer .footer-links a:active {
+  border-bottom: 2px solid #bfcbe7;
+  padding-bottom: 2px;
+  color: #bfcbe7;
+}
+
+/* disclaimer / contact block */
+footer .footer .footer-info {
+  margin: 0 15px;
+  padding: 0 15px;
+  overflow-wrap: anywhere;
+}
+
+footer .footer .footer-section.footer-info p {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.27;
+  letter-spacing: 0.6px;
+  color: #fff;
+}
+
+footer .footer .footer-section.footer-info a {
+  color: #fff;
+  text-decoration: none;
+}
+
+footer .footer .footer-section.footer-info a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* copyright / bottom notice */
+footer .footer .footer-bottom {
+  padding-top: 76px;
+}
+
+footer .footer .footer-section.footer-bottom p {
+  margin: 16px 0;
+  padding: 0 15px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.57;
+  letter-spacing: 0.6px;
+  text-align: center;
+  color: #fff;
+}
+
 @media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+  footer .footer::before {
+    background-image: radial-gradient(88% 135px at 50% 115px, var(--brand-primary) 74%, rgb(255 255 255 / 0%) 75%);
+  }
+
+  footer .footer .footer-brand img {
+    width: 120px;
+    min-width: 120px;
+    min-height: 40px;
+    margin-bottom: 8.5px;
+  }
+
+  footer .footer .footer-links ul {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  footer .footer .footer-links li {
+    padding-top: 0;
+  }
+}
+
+/* inner side padding on the disclaimer is dropped once the 1160px container fits */
+@media (width >= 1200px) {
+  footer .footer .footer-info {
+    padding: 0;
   }
 }

@@ -1,0 +1,27 @@
+{
+  "variantName": "columns-media",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "New variant (no existing variants in blocks/): Two columns: heading and copy left, illustration right",
+  "contentPattern": "Fixed side-by-side layout of different content (text left, illustration right) that does not wrap into a grid.",
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.otrivin.co.in/",
+  "blockStructure": {
+    "source": "get_block_details /block-collection/columns",
+    "rows": [
+      [
+        "columns"
+      ],
+      [
+        "H2 + paragraph (with sup references)",
+        "Illustration image"
+      ]
+    ]
+  },
+  "usage": "Two-column layout: heading and copy in one cell, illustration in the other. Stacks on mobile.",
+  "reuseGuidance": "Use for a fixed text + image pairing that does not wrap into a grid. For repeating items use a cards variant.",
+  "sectionMetadata": {
+    "style": "light-grey"
+  }
+}

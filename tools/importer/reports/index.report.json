@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "url": "https://www.otrivin.co.in/",
+  "path": "index",
+  "timestamp": "2026-12-06T14:14:14.193Z",
+  "title": "Cold, Allergy & Sinusitis Treatment | Otrivin",
+  "template": "home",
+  "blocks": [
+    "hero-ring",
+    "cards-product",
+    "columns-media",
+    "cards-article"
+  ],
+  "importScript": "97644b5b8d3f"
+}

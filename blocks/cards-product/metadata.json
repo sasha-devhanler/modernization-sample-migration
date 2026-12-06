@@ -1,0 +1,27 @@
+{
+  "variantName": "cards-product",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "New variant (no existing variants in blocks/): Square product packshots with linked title below, 4-up wrapping grid, no description",
+  "contentPattern": "Repeating look-alike items that wrap (4+3), each linking to a product detail page.",
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.otrivin.co.in/",
+  "blockStructure": {
+    "source": "get_block_details /block-collection/cards",
+    "rows": [
+      [
+        "cards"
+      ],
+      [
+        "Image (linked)",
+        "Title (heading or link text) linked to detail page"
+      ],
+      [
+        "...one row per card"
+      ]
+    ]
+  },
+  "usage": "Grid of product packshots (square) with the product name linked to its detail page. One row per card: image cell, title/link cell.",
+  "reuseGuidance": "Use for product listings without descriptions. For editorial teasers with landscape thumbnails use cards-article."
+}

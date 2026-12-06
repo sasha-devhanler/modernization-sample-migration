@@ -1,0 +1,98 @@
+/* cards-product: product packshot grid (values from otrivin.co.in computed styles) */
+
+/* mobile: 2 per row, 155px packshots (source col inset 5px in a 330px row), 16px card padding */
+.cards-product ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.cards-product li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 16px 8px;
+  text-align: center;
+}
+
+.cards-product .cards-product-card-image {
+  width: 100%;
+  margin-bottom: 9px;
+  line-height: 0;
+}
+
+.cards-product .cards-product-card-image p {
+  margin: 0;
+}
+
+.cards-product .cards-product-card-image a {
+  display: block;
+}
+
+.cards-product .cards-product-card-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.cards-product .cards-product-card-body {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 10px 0;
+}
+
+.cards-product .cards-product-card-body p,
+.cards-product .cards-product-card-body h2,
+.cards-product .cards-product-card-body h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: var(--heading-letter-spacing);
+  text-align: center;
+}
+
+.cards-product .cards-product-card-body a:any-link {
+  color: var(--heading-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cards-product .cards-product-card-body a:hover,
+.cards-product .cards-product-card-body a:focus-visible {
+  color: var(--link-hover-color);
+}
+
+/* desktop: 4 per row (col-md-3 of 1160px), last row left aligned */
+@media (width >= 900px) {
+  .cards-product ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .cards-product li {
+    padding: 8px 16px 16px 0;
+  }
+
+  .cards-product .cards-product-card-image {
+    margin-bottom: 4px;
+  }
+
+  /* source text column is 278px over a 274px packshot */
+  .cards-product .cards-product-card-body {
+    width: calc(100% + 4px);
+    margin: 0 -2px;
+    padding: 0;
+  }
+
+  .cards-product .cards-product-card-body p,
+  .cards-product .cards-product-card-body h2,
+  .cards-product .cards-product-card-body h3 {
+    margin: 0;
+    line-height: 28px;
+  }
+}
