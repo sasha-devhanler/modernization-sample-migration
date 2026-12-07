@@ -73,6 +73,25 @@ function removeComments(element, test) {
   toRemove.forEach((c) => c.remove());
 }
 
+function stripLeadingNbsp(cell) {
+  const doc = cell.ownerDocument || document;
+  // SHOW_ELEMENT (1) | SHOW_TEXT (4)
+  const walker = doc.createTreeWalker(cell, 1 | 4);
+  let lineStart = true;
+  let node = walker.nextNode();
+  while (node) {
+    if (node.nodeType === 1) {
+      if (node.tagName === 'BR' || node.tagName === 'P') lineStart = true;
+    } else if (lineStart) {
+      const text = node.nodeValue || '';
+      const stripped = text.replace(/^[\s ]+/, '');
+      if (stripped !== text) node.nodeValue = stripped;
+      if (stripped) lineStart = false;
+    }
+    node = walker.nextNode();
+  }
+}
+
 export default function transform(hookName, element, payload) {
   if (hookName === 'beforeTransform') {
     // Resolve lazy images first, while noscript/source fallbacks still exist
@@ -108,6 +127,10 @@ export default function transform(hookName, element, payload) {
       '#buy-header-popup',
       // carousel navigation (non-authorable)
       'ul.carousel-nav',
+      // references "Show all" / "Close references" toggle controls (article);
+      // all <li> references are kept as content
+      '.richTextEnhanced.references p.references-show-all',
+      '.richTextEnhanced.references p.references-hide',
       // tracking
       'iframe#universal_pixel_mnucaez',
       'iframe[src*="doubleclick.net"]',
@@ -133,6 +156,17 @@ export default function transform(hookName, element, payload) {
       a.replaceWith(strong);
       strong.append(a);
     });
+    // Inverse pattern (<span class="button-primary"><a>…</a></span>, article
+    // "Go to products page"): replace the span with <strong> around the link.
+    element.querySelectorAll('span.button-primary').forEach((span) => {
+      if (!span.querySelector('a[href]') || span.closest('strong')) return;
+      const strong = span.ownerDocument.createElement('strong');
+      while (span.firstChild) strong.append(span.firstChild);
+      span.replaceWith(strong);
+    });
+
+    // Strip leading &nbsp; padding in table cells (cell start and after <br>)
+    element.querySelectorAll('td, th').forEach(stripLeadingNbsp);
 
     // Empty anchor id markers (<a id="01474116776"></a>)
     element.querySelectorAll('a[id]:not([href])').forEach((a) => {

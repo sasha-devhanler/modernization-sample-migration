@@ -19,7 +19,15 @@
       ]
     ]
   },
-  "usage": "Two-column layout: heading and copy in one cell, illustration in the other. Stacks on mobile.",
+  "usage": {
+    "description": "Two-column layout: heading and copy in one cell, illustration in the other. Stacks on mobile.",
+    "pagesUsing": [
+      "/index",
+      "/cold-sinusitis-allergy-symptoms/sinusitis-symptoms/index"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-07"
+  },
   "reuseGuidance": "Use for a fixed text + image pairing that does not wrap into a grid. For repeating items use a cards variant.",
   "sectionMetadata": {
     "style": "light-grey"

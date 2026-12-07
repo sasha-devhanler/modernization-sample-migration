@@ -23,6 +23,25 @@ function resolveImg(img) {
 }
 
 export default function parse(element, { document }) {
+  // Article shape (.box.container-inner.grid-padded): the "Learn more." heading
+  // (.reference-learn-more) is kept as default content placed before the block.
+  const intro = [];
+  const introRoot = element.querySelector('.reference-learn-more .richText-content')
+    || element.querySelector('.reference-learn-more');
+  if (introRoot) {
+    introRoot.querySelectorAll('h1, h2, h3, h4, p').forEach((el) => {
+      const text = el.textContent.replace(/\s+/g, ' ').trim().replace(/\s+([.?!])$/, '$1');
+      if (!text) return;
+      if (/^H\d$/.test(el.tagName)) {
+        const heading = document.createElement(el.tagName.toLowerCase());
+        heading.textContent = text;
+        intro.push(heading);
+      } else {
+        intro.push(el);
+      }
+    });
+  }
+
   const cells = [];
   element.querySelectorAll('.article-teaser').forEach((teaser) => {
     const titleLink = teaser.querySelector('.richText-content a[href]');
@@ -66,5 +85,6 @@ export default function parse(element, { document }) {
   });
 
   const block = WebImporter.Blocks.createBlock(document, { name: 'cards-article', cells });
+  if (intro.length) element.before(...intro);
   element.replaceWith(block);
 }

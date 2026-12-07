@@ -1,0 +1,74 @@
+/* Values from source computed styles (otrivin.co.in sinusitis-symptoms table). */
+
+.table-bordered.block {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* source: <table border="1" cellspacing="0" cellpadding="0"> */
+.table-bordered.block table {
+  width: 100%;
+  border: 1px outset rgb(128 128 128);
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  color: var(--text-color);
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height);
+  letter-spacing: var(--body-letter-spacing);
+}
+
+/* source cell text sits in <p> with margin 16px 0 (mobile) and a non-breaking-space indent */
+.table-bordered.block table th,
+.table-bordered.block table td {
+  padding: 16px 0 16px 10px;
+  box-sizing: border-box;
+  border: 1px inset rgb(128 128 128);
+  color: var(--text-color);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+/* header row: source wraps header text in <strong> */
+.table-bordered.block table th,
+.table-bordered.block table th strong {
+  font-weight: 700;
+}
+
+.table-bordered.block table th:first-child,
+.table-bordered.block table td:first-child {
+  width: 45%;
+  padding-left: 15px;
+}
+
+/* multi-paragraph cells: the cell padding replaces the source <p> margin */
+.table-bordered.block table th p,
+.table-bordered.block table td p {
+  margin: 0;
+}
+
+.table-bordered.block table th p:not(:last-child),
+.table-bordered.block table td p:not(:last-child) {
+  margin-bottom: 16px;
+}
+
+@media (width >= 900px) {
+  /* source table shrinks to its content: 587px, first column 254px */
+  .table-bordered.block table {
+    width: 587px;
+    max-width: 100%;
+  }
+
+  .table-bordered.block table th,
+  .table-bordered.block table td {
+    padding: 0 61px 16px 10px;
+  }
+
+  .table-bordered.block table th:first-child,
+  .table-bordered.block table td:first-child {
+    width: 254px;
+    padding-left: 15px;
+    padding-right: 22px;
+  }
+}

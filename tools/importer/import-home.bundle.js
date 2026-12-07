@@ -200,7 +200,33 @@ var CustomImportScript = (() => {
     }
     return img;
   }
+  function parseArticle(element, document2) {
+    const img = resolveImg3(element.querySelector("picture img") || element.querySelector("img"));
+    let sibling = element.nextElementSibling;
+    while (sibling && !sibling.matches(".richText")) {
+      if (sibling.textContent.trim() || sibling.querySelector("img")) {
+        sibling = null;
+        break;
+      }
+      sibling = sibling.nextElementSibling;
+    }
+    const textRoot = sibling ? sibling.querySelector(".richText-content") || sibling : null;
+    const textCell = [];
+    if (textRoot) {
+      textRoot.querySelectorAll(":scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > p, :scope > ul, :scope > ol").forEach((el) => {
+        if (el.textContent.trim() || el.querySelector("img")) textCell.push(el);
+      });
+    }
+    const cells = [[img || "", textCell.length ? textCell : ""]];
+    const block = WebImporter.Blocks.createBlock(document2, { name: "columns-media", cells });
+    if (sibling) sibling.remove();
+    element.replaceWith(block);
+  }
   function parse3(element, { document: document2 }) {
+    if (element.matches(".image") && !element.querySelector(".richText")) {
+      parseArticle(element, document2);
+      return;
+    }
     const textRoot = element.querySelector(".richText .richText-content") || element.querySelector(".richText");
     const textCell = [];
     if (textRoot) {
@@ -237,6 +263,21 @@ var CustomImportScript = (() => {
     return img;
   }
   function parse4(element, { document: document2 }) {
+    const intro = [];
+    const introRoot = element.querySelector(".reference-learn-more .richText-content") || element.querySelector(".reference-learn-more");
+    if (introRoot) {
+      introRoot.querySelectorAll("h1, h2, h3, h4, p").forEach((el) => {
+        const text = el.textContent.replace(/\s+/g, " ").trim().replace(/\s+([.?!])$/, "$1");
+        if (!text) return;
+        if (/^H\d$/.test(el.tagName)) {
+          const heading = document2.createElement(el.tagName.toLowerCase());
+          heading.textContent = text;
+          intro.push(heading);
+        } else {
+          intro.push(el);
+        }
+      });
+    }
     const cells = [];
     element.querySelectorAll(".article-teaser").forEach((teaser) => {
       const titleLink = teaser.querySelector(".richText-content a[href]");
@@ -274,6 +315,7 @@ var CustomImportScript = (() => {
       if (imageCell || titleCell) cells.push([imageCell, titleCell]);
     });
     const block = WebImporter.Blocks.createBlock(document2, { name: "cards-article", cells });
+    if (intro.length) element.before(...intro);
     element.replaceWith(block);
   }
 
@@ -328,6 +370,23 @@ var CustomImportScript = (() => {
     }
     toRemove.forEach((c) => c.remove());
   }
+  function stripLeadingNbsp(cell) {
+    const doc = cell.ownerDocument || document;
+    const walker = doc.createTreeWalker(cell, 1 | 4);
+    let lineStart = true;
+    let node = walker.nextNode();
+    while (node) {
+      if (node.nodeType === 1) {
+        if (node.tagName === "BR" || node.tagName === "P") lineStart = true;
+      } else if (lineStart) {
+        const text = node.nodeValue || "";
+        const stripped = text.replace(/^[\s ]+/, "");
+        if (stripped !== text) node.nodeValue = stripped;
+        if (stripped) lineStart = false;
+      }
+      node = walker.nextNode();
+    }
+  }
   function transform(hookName, element, payload) {
     if (hookName === "beforeTransform") {
       resolveLazyImages(element);
@@ -358,6 +417,10 @@ var CustomImportScript = (() => {
         "#buy-header-popup",
         // carousel navigation (non-authorable)
         "ul.carousel-nav",
+        // references "Show all" / "Close references" toggle controls (article);
+        // all <li> references are kept as content
+        ".richTextEnhanced.references p.references-show-all",
+        ".richTextEnhanced.references p.references-hide",
         // tracking
         "iframe#universal_pixel_mnucaez",
         'iframe[src*="doubleclick.net"]',
@@ -380,6 +443,13 @@ var CustomImportScript = (() => {
         a.replaceWith(strong);
         strong.append(a);
       });
+      element.querySelectorAll("span.button-primary").forEach((span) => {
+        if (!span.querySelector("a[href]") || span.closest("strong")) return;
+        const strong = span.ownerDocument.createElement("strong");
+        while (span.firstChild) strong.append(span.firstChild);
+        span.replaceWith(strong);
+      });
+      element.querySelectorAll("td, th").forEach(stripLeadingNbsp);
       element.querySelectorAll("a[id]:not([href])").forEach((a) => {
         if (!a.textContent.trim() && !a.querySelector("img, picture, svg")) a.remove();
       });

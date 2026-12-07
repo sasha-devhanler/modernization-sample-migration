@@ -304,12 +304,6 @@ main > .section:first-of-type {
   }
 }
 
-/* section headings and their intro text are centered on the source */
-main .default-content-wrapper h2,
-main .default-content-wrapper:has(h2) p {
-  text-align: center;
-}
-
 main .default-content-wrapper h2 {
   margin-top: 32px;
   margin-bottom: 24px;
@@ -323,11 +317,61 @@ main .default-content-wrapper:has(h3) ol {
   line-height: 1.19;
 }
 
+/* default-content lists: 20px indent like the source */
+main .default-content-wrapper ul {
+  padding-left: 20px;
+}
+
 /* section metadata */
+main .section.centered {
+  text-align: center;
+}
+
+/* centered promo images (e.g. products packshot) are capped at 250px tall on the source */
+main .section.centered img {
+  width: auto;
+  max-height: 250px;
+}
+
 main .section.light,
 main .section.highlight,
 main .section.light-grey {
   background-color: var(--light-color);
   margin: 0;
   padding: 40px 0;
+}
+
+/* article template (Template: article page metadata) */
+body.article main > .section > div {
+  max-width: 996px;
+}
+
+/* the intro column is 848px wide, left-aligned with the 996px article body */
+@media (width >= 1224px) {
+  body.article main > .section:first-of-type > div {
+    box-sizing: border-box;
+    padding-right: 148px;
+  }
+}
+
+body.article main .default-content-wrapper h1 {
+  margin: 12px 0;
+  text-align: center;
+}
+
+body.article main .default-content-wrapper h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+body.article main > .section.light-grey:first-of-type {
+  padding: 48px 0 24px;
+}
+
+/* headings and intro text above card grids are centered on the source */
+main .section.cards-product-container .default-content-wrapper h2,
+main .section.cards-product-container .default-content-wrapper p,
+main .section.cards-article-container .default-content-wrapper h2,
+main .section.cards-article-container .default-content-wrapper p {
+  text-align: center;
 }

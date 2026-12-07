@@ -9,8 +9,7 @@
         "https://www.otrivin.co.in/"
       ],
       "representativeUrl": "https://www.otrivin.co.in/",
-      "description": "Otrivin India homepage: ring hero, product range cards, blocked-nose columns, references and related article cards",
-      "urlPattern": "/",
+      "description": "To be named in naming step",
       "blocks": [
         {
           "name": "hero-ring",
@@ -101,6 +100,145 @@
           ],
           "defaultContent": [
             ".box.container-inner:has(.container-teaser-bottom) > .component-content > .paragraphSystem > .richText"
+          ]
+        }
+      ],
+      "urlPattern": "/*"
+    },
+    {
+      "name": "article",
+      "urls": [
+        "https://www.otrivin.co.in/cold-sinusitis-allergy-symptoms/sinusitis-symptoms/"
+      ],
+      "representativeUrl": "https://www.otrivin.co.in/cold-sinusitis-allergy-symptoms/sinusitis-symptoms/",
+      "description": "Article/condition pages: long-form copy, table, media columns, references, related article cards",
+      "urlPattern": "/cold-sinusitis-allergy-symptoms/*",
+      "blocks": [
+        {
+          "name": "table-bordered",
+          "instances": [
+            ".container-inner-narrow table"
+          ]
+        },
+        {
+          "name": "columns-media",
+          "instances": [
+            ".box.out-of-box-image",
+            ".container-inner-narrow .image.mb-first"
+          ]
+        },
+        {
+          "name": "cards-article",
+          "instances": [
+            ".container-teaser-bottom",
+            ".box.container-inner.grid-padded"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "section-1",
+          "name": "Intro",
+          "selector": [
+            ".Content.paragraphSystem > .box.container-full-width.first"
+          ],
+          "style": "light-grey",
+          "blocks": [],
+          "defaultContent": [
+            ".box.container-full-width.first .richText-content"
+          ]
+        },
+        {
+          "id": "section-2",
+          "name": "Sinusitis symptoms",
+          "selector": [
+            ".richText.container-inner-narrow.padding-xlarge-half-top"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            ".richText.container-inner-narrow.padding-xlarge-half-top .richText-content"
+          ]
+        },
+        {
+          "id": "section-3",
+          "name": "How long do symptoms last",
+          "selector": [
+            ".box.container-inner-narrow.padding-xlarge-half-bottom.screen-change.odd"
+          ],
+          "style": null,
+          "blocks": [
+            "table-bordered"
+          ],
+          "defaultContent": [
+            ".box.container-inner-narrow.padding-xlarge-half-bottom.screen-change.odd .richText-content"
+          ]
+        },
+        {
+          "id": "section-4",
+          "name": "Treatment",
+          "selector": [
+            ".box.container-inner-narrow.screen-change.even"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": [
+            ".box.container-inner-narrow.screen-change.even .richText.first .richText-content",
+            ".box.container-inner-narrow.screen-change.even .richText.col-md-6.even .richText-content",
+            ".box.container-inner-narrow.screen-change.even .richText.margin-bottom-large .richText-content"
+          ]
+        },
+        {
+          "id": "section-5",
+          "name": "Reach for Otrivin",
+          "selector": [
+            ".Content.paragraphSystem > .box.container-full-width.margin-50-bottom-mb"
+          ],
+          "style": "light-grey",
+          "blocks": [],
+          "defaultContent": [
+            ".box.container-full-width.margin-50-bottom-mb .richText-content"
+          ]
+        },
+        {
+          "id": "section-6",
+          "name": "Products CTA",
+          "selector": [
+            ".image.text-center.margin-64-top-dt"
+          ],
+          "style": "centered",
+          "blocks": [],
+          "defaultContent": [
+            ".image.text-center.margin-64-top-dt",
+            ".image.text-center.margin-64-top-dt + .richText"
+          ]
+        },
+        {
+          "id": "section-7",
+          "name": "References",
+          "selector": [
+            ".richTextEnhanced.references"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            ".richTextEnhanced.references .richText-content"
+          ]
+        },
+        {
+          "id": "section-8",
+          "name": "Learn more",
+          "selector": [
+            ".box.container-inner.grid-padded"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-article"
+          ],
+          "defaultContent": [
+            ".grid-padded .reference-learn-more"
           ]
         }
       ]

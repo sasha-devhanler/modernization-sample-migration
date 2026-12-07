@@ -18,6 +18,11 @@ export default function decorate(block) {
     });
   });
 
+  // authored photo-first order (article pages) gets its own layout
+  if (cols[0] && cols[0].classList.contains('columns-media-img-col')) {
+    block.classList.add('columns-media-image-first');
+  }
+
   // source renders the headline's trailing "?" in the accent red
   const heading = block.querySelector('.columns-media-text-col h2, .columns-media-text-col h1');
   const walker = heading && document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);

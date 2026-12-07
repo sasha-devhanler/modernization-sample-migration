@@ -22,6 +22,14 @@
       ]
     ]
   },
-  "usage": "Row of article teasers: landscape thumbnail with the article title linked below. One row per card: image cell, title/link cell.",
+  "usage": {
+    "description": "Row of article teasers: landscape thumbnail with the article title linked below. One row per card: image cell, title/link cell.",
+    "pagesUsing": [
+      "/index",
+      "/cold-sinusitis-allergy-symptoms/sinusitis-symptoms/index"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-07"
+  },
   "reuseGuidance": "Use for related-content or article lists. For product packshots use cards-product."
 }

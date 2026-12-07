@@ -91,3 +91,58 @@
     text-align: left;
   }
 }
+
+/* photo-first instance (article pages, source .image.mb-first + .richText)
+ * white section: no band offsets; photo, then a bold lead and a list.
+ */
+.columns-media.columns-media-image-first {
+  /* source: margin-bottom-large (24px) under the preceding copy */
+  padding-top: 24px;
+
+  /* source box: 48px bottom padding = section margin (40px) + 8px */
+  padding-bottom: 8px;
+}
+
+.columns-media.columns-media-image-first > div {
+  margin-bottom: 0;
+}
+
+.columns-media.columns-media-image-first .columns-media-img-col {
+  order: 0;
+  padding-top: 48px;
+}
+
+.columns-media.columns-media-image-first .columns-media-text-col {
+  padding-right: 48px;
+  text-align: left;
+}
+
+.columns-media.columns-media-image-first .columns-media-text-col p {
+  max-width: none;
+  margin: 16px 0;
+}
+
+.columns-media.columns-media-image-first .columns-media-text-col ul {
+  margin: 16px 0;
+  padding-left: 20px;
+}
+
+/* source list items sit flush (no item spacing) */
+.columns-media.columns-media-image-first .columns-media-text-col li {
+  margin: 0;
+}
+
+@media (width >= 900px) {
+  .columns-media.columns-media-image-first .columns-media-img-col {
+    padding: 48px 0 0 16px;
+  }
+
+  .columns-media.columns-media-image-first .columns-media-text-col {
+    margin-top: 0;
+    padding: 0 48px 0 44px;
+  }
+
+  .columns-media.columns-media-image-first .columns-media-text-col p {
+    margin-top: 0;
+  }
+}

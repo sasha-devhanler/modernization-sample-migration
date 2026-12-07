@@ -22,7 +22,43 @@ function resolveImg(img) {
   return img;
 }
 
+/**
+ * Article shape: the instance is the photo component (.image.mb-first) and the
+ * text column is its next sibling .richText (bold lead + list).
+ * One row: [photo, text column content]. The sibling is removed once consumed.
+ */
+function parseArticle(element, document) {
+  const img = resolveImg(element.querySelector('picture img') || element.querySelector('img'));
+
+  let sibling = element.nextElementSibling;
+  while (sibling && !sibling.matches('.richText')) {
+    if (sibling.textContent.trim() || sibling.querySelector('img')) { sibling = null; break; }
+    sibling = sibling.nextElementSibling;
+  }
+  const textRoot = sibling
+    ? (sibling.querySelector('.richText-content') || sibling)
+    : null;
+
+  const textCell = [];
+  if (textRoot) {
+    textRoot.querySelectorAll(':scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > p, :scope > ul, :scope > ol')
+      .forEach((el) => {
+        if (el.textContent.trim() || el.querySelector('img')) textCell.push(el);
+      });
+  }
+
+  const cells = [[img || '', textCell.length ? textCell : '']];
+  const block = WebImporter.Blocks.createBlock(document, { name: 'columns-media', cells });
+  if (sibling) sibling.remove();
+  element.replaceWith(block);
+}
+
 export default function parse(element, { document }) {
+  if (element.matches('.image') && !element.querySelector('.richText')) {
+    parseArticle(element, document);
+    return;
+  }
+
   const textRoot = element.querySelector('.richText .richText-content')
     || element.querySelector('.richText');
 

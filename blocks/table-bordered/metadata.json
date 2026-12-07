@@ -1,0 +1,28 @@
+{
+  "variantName": "table-bordered",
+  "baseBlock": "table",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Two-column data table with thin grey borders on every cell and a bold header row.",
+  "contentPattern": "Tabular comparison data; EDS renders tables through the table block. First authored row is the header row.",
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.otrivin.co.in/cold-sinusitis-allergy-symptoms/sinusitis-symptoms/",
+  "blockStructure": {
+    "source": "get_block_details /block-collection/table",
+    "rows": [
+      ["table-bordered"],
+      ["Length of time with symptoms", "Type of sinusitis"],
+      ["7 to 10 days", "This is acute sinusitis and most cases start with a virus"],
+      ["...one row per data row"]
+    ]
+  },
+  "usage": {
+    "description": "Bordered data table. The first row is rendered as a bold header row (th); each following row is a data row. Every cell has a border.",
+    "pagesUsing": [
+      "/cold-sinusitis-allergy-symptoms/sinusitis-symptoms/index"
+    ],
+    "reuseCount": 0,
+    "lastUsed": "2026-12-07"
+  },
+  "reuseGuidance": "Use for any small comparison or data table where every cell is outlined and the first row is a header. Add rows freely; each row should have the same number of cells as the header."
+}
