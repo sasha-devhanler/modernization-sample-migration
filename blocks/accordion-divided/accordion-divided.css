@@ -1,0 +1,92 @@
+/* values from https://www.otrivin.co.in/products/otrivin-plus-nasal-spray/ (.accordion) */
+.accordion-divided {
+  /* source keeps 30px side insets below 1200px; the section gives 24px on mobile */
+  margin: 0 6px;
+}
+
+/* each item is separated by a 1px top divider; the last item has none below */
+.accordion-divided .accordion-divided-item {
+  border-top: 1px solid #e5e5e5;
+}
+
+.accordion-divided .accordion-divided-item-label {
+  position: relative;
+  display: block;
+  padding: 24px 16px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.accordion-divided .accordion-divided-item-label::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-divided .accordion-divided-item-label:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: -2px;
+}
+
+.accordion-divided .accordion-divided-item-title {
+  display: inline-block;
+  max-width: 93%;
+  color: var(--heading-color);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-l);
+  font-weight: 600;
+  line-height: 30px;
+  letter-spacing: var(--heading-letter-spacing);
+}
+
+/* authors may wrap the title in a heading or paragraph */
+.accordion-divided .accordion-divided-item-title :is(h1, h2, h3, h4, h5, h6, p) {
+  margin: 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+
+/* chevron: points down when closed, up when open (no transition on the source) */
+.accordion-divided .accordion-divided-item-label::after {
+  content: '';
+  position: absolute;
+  top: 29.5px;
+  right: 19px;
+  width: 18px;
+  height: 11.5px;
+  background-color: var(--brand-primary);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 11.5'%3E%3Cpath d='M1.9 1.9 9 9.6l7.1-7.7' fill='none' stroke='%23000' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.accordion-divided .accordion-divided-item[open] .accordion-divided-item-label::after {
+  top: 41.5px;
+  right: 17px;
+  transform: rotate(180deg);
+}
+
+/* panel */
+.accordion-divided .accordion-divided-item-body {
+  display: flow-root;
+  max-width: 99%;
+  box-sizing: border-box;
+  padding: 13px 13px 0;
+  color: var(--text-color);
+  font-size: var(--body-font-size-m);
+  line-height: 1.56;
+  letter-spacing: var(--body-letter-spacing);
+}
+
+.accordion-divided .accordion-divided-item-body :is(p, ul, ol) {
+  margin: 16px 0;
+}
+
+@media (width >= 900px) {
+  .accordion-divided {
+    margin: 0;
+  }
+
+  .accordion-divided .accordion-divided-item-body {
+    max-width: 85%;
+  }
+}

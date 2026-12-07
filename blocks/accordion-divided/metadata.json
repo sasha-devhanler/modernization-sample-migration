@@ -1,0 +1,29 @@
+{
+  "variantName": "accordion-divided",
+  "baseBlock": "accordion",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Full-width rows separated by thin grey dividers, blue titles with a right-aligned chevron (up when open, down when closed), first item expanded by default.",
+  "contentPattern": "Interactive collapsible panels (How it works / How to use / Product information).",
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.otrivin.co.in/products/otrivin-plus-nasal-spray/",
+  "blockStructure": {
+    "source": "get_block_details /block-collection/accordion",
+    "rows": [
+      ["accordion-divided"],
+      ["How it works", "Paragraph"],
+      ["How to use", "Paragraph with link to product leaflet PDF"],
+      ["Product information", "Paragraph with link to product leaflet PDF"]
+    ]
+  },
+  "usage": {
+    "description": "Collapsible title/panel rows separated by dividers. Each item toggles independently; the first starts open. Uses native details/summary for keyboard accessibility.",
+    "pagesUsing": ["/products/otrivin-plus-nasal-spray/index"],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-07"
+  },
+  "reuseGuidance": "Use for stacked expandable sections such as product information or FAQs. One row per item: cell 1 is the title, cell 2 is the panel content.",
+  "sectionMetadata": {
+    "style": "light-grey"
+  }
+}

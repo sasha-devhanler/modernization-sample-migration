@@ -242,6 +242,81 @@
           ]
         }
       ]
+    },
+    {
+      "name": "product",
+      "urls": [
+        "https://www.otrivin.co.in/products/otrivin-plus-nasal-spray/"
+      ],
+      "representativeUrl": "https://www.otrivin.co.in/products/otrivin-plus-nasal-spray/",
+      "description": "Product detail pages",
+      "urlPattern": "/products/*",
+      "blocks": [
+        {
+          "name": "columns-media",
+          "instances": [
+            ".box.out-of-box-image",
+            ".container-inner-narrow .image.mb-first",
+            ".box.container-inner.screen-change:has(.product-callout-buy-now)"
+          ]
+        },
+        {
+          "name": "accordion-divided",
+          "instances": [
+            ".accordion"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "section-1",
+          "name": "Product hero",
+          "selector": [
+            ".Content.paragraphSystem > .box.container-full-width.first"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-2",
+          "name": "Product introduction",
+          "selector": [
+            ".Content.paragraphSystem > .box.default-style.even"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            ".Content.paragraphSystem > .box.default-style.even .richText-content"
+          ]
+        },
+        {
+          "id": "section-3",
+          "name": "Product details accordion",
+          "selector": [
+            ".Content.paragraphSystem > .box.container-full-width:has(.accordion)"
+          ],
+          "style": "light-grey",
+          "blocks": [
+            "accordion-divided"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-4",
+          "name": "References",
+          "selector": [
+            ".richTextEnhanced.references"
+          ],
+          "style": null,
+          "blocks": [],
+          "defaultContent": [
+            ".richTextEnhanced.references .richText-content"
+          ]
+        }
+      ]
     }
   ]
 }

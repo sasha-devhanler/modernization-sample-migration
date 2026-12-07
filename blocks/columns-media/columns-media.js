@@ -23,19 +23,25 @@ export default function decorate(block) {
     block.classList.add('columns-media-image-first');
   }
 
-  // source renders the headline's trailing "?" in the accent red
+  // product hero (product pages): the text column carries the page h1
+  if (block.querySelector('.columns-media-text-col h1')) {
+    block.classList.add('columns-media-product');
+  }
+
+  // source renders the headline's trailing "?" (or an h1's trailing ".") in the accent red
   const heading = block.querySelector('.columns-media-text-col h2, .columns-media-text-col h1');
   const walker = heading && document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
   let lastText = null;
   while (walker && walker.nextNode()) {
     if (walker.currentNode.textContent.trim()) lastText = walker.currentNode;
   }
-  if (lastText && /\?\s*$/.test(lastText.textContent)) {
+  const accentRe = heading && heading.tagName === 'H1' ? /[?.]\s*$/ : /\?\s*$/;
+  if (lastText && accentRe.test(lastText.textContent)) {
     const value = lastText.textContent.replace(/\s+$/, '');
     lastText.textContent = value.slice(0, -1);
     const accent = document.createElement('span');
     accent.className = 'columns-media-accent';
-    accent.textContent = '?';
+    accent.textContent = value.slice(-1);
     lastText.after(accent);
   }
 }

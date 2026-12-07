@@ -3,7 +3,8 @@
 
 /**
  * Parser for columns-media (otrivin.co.in "Blocked nose" section).
- * Source: .box.out-of-box-image.
+ * Sources: .box.out-of-box-image (home), .container-inner-narrow .image.mb-first
+ * (article), .box.container-inner.screen-change:has(.product-callout-buy-now) (product).
  * One row: [h2 + paragraph(s) (keeps <sup>), genie illustration image].
  */
 function resolveImg(img) {
@@ -53,9 +54,46 @@ function parseArticle(element, document) {
   element.replaceWith(block);
 }
 
+/**
+ * Product shape: .box.container-inner.screen-change with a .product-callout-buy-now.
+ * The text column spans two richText components (headings + bold lead, then the
+ * "Buy on 1mg" button link, already wrapped in <strong> by the cleanup transformer).
+ * One row: [text column, product packshot image].
+ */
+function parseProduct(element, document) {
+  const textCell = [];
+  element.querySelectorAll('.richText-content').forEach((root) => {
+    if (root.closest('.image')) return;
+    root.querySelectorAll(':scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > p, :scope > ul, :scope > ol')
+      .forEach((el) => {
+        if (!el.textContent.trim() && !el.querySelector('img')) return;
+        if (/^H[1-4]$/.test(el.tagName)) {
+          // Flatten styling spans (h1-styles / red-dot) into plain heading text
+          const heading = document.createElement(el.tagName.toLowerCase());
+          heading.textContent = el.textContent.replace(/\s+/g, ' ').trim();
+          textCell.push(heading);
+        } else {
+          textCell.push(el);
+        }
+      });
+  });
+
+  const img = resolveImg(element.querySelector('.image picture img')
+    || element.querySelector('.image img'));
+
+  const cells = [[textCell.length ? textCell : '', img || '']];
+  const block = WebImporter.Blocks.createBlock(document, { name: 'columns-media', cells });
+  element.replaceWith(block);
+}
+
 export default function parse(element, { document }) {
   if (element.matches('.image') && !element.querySelector('.richText')) {
     parseArticle(element, document);
+    return;
+  }
+
+  if (element.querySelector('.product-callout-buy-now')) {
+    parseProduct(element, document);
     return;
   }
 

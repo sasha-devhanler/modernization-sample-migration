@@ -146,3 +146,74 @@
     margin-top: 0;
   }
 }
+
+/* product hero (product pages, source .box.container-inner.screen-change)
+ * light-grey band without its own padding: the packshot touches the band top,
+ * the CTA's 16px bottom margin ends it. Rows cancel the section's 40px padding.
+ */
+.columns-media.columns-media-product {
+  /* source mobile content box: 330px at 30px from the viewport edge */
+  padding: 0 6px;
+}
+
+.columns-media.columns-media-product > div {
+  margin: -40px 0;
+}
+
+.columns-media.columns-media-product .columns-media-img-col {
+  /* source mb-first packshot: 330px square in a 350px cell */
+  padding: 0 0 20px;
+}
+
+.columns-media.columns-media-product .columns-media-text-col h1,
+.columns-media.columns-media-product .columns-media-text-col h2,
+.columns-media.columns-media-product .columns-media-text-col p {
+  max-width: none;
+}
+
+.columns-media.columns-media-product .columns-media-text-col h1 {
+  margin: 12px 0;
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 36px;
+  letter-spacing: 0.23px;
+}
+
+/* subtitle: source span.h2-styles inside an 18px/28px h2 -> 35px line box */
+.columns-media.columns-media-product .columns-media-text-col h2 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 35px;
+  letter-spacing: 0.2px;
+}
+
+.columns-media.columns-media-product .columns-media-text-col p {
+  margin: 16px 0;
+}
+
+/* source CTA sits in its own richText box: the two 16px margins don't collapse */
+.columns-media.columns-media-product .columns-media-text-col .button-wrapper {
+  margin-top: 32px;
+}
+
+@media (width >= 900px) {
+  .columns-media.columns-media-product {
+    padding: 0;
+  }
+
+  .columns-media.columns-media-product .columns-media-img-col {
+    padding: 0;
+  }
+
+  /* source packshot: 375px square, left of the right half */
+  .columns-media.columns-media-product img {
+    width: 375px;
+  }
+
+  /* source: padding-xlarge-half-top-dt (48px), full 580px half, no offset */
+  .columns-media.columns-media-product .columns-media-text-col {
+    margin-top: 0;
+    padding: 48px 0 0;
+  }
+}

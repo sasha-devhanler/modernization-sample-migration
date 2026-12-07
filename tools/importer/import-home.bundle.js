@@ -222,9 +222,33 @@ var CustomImportScript = (() => {
     if (sibling) sibling.remove();
     element.replaceWith(block);
   }
+  function parseProduct(element, document2) {
+    const textCell = [];
+    element.querySelectorAll(".richText-content").forEach((root) => {
+      if (root.closest(".image")) return;
+      root.querySelectorAll(":scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > p, :scope > ul, :scope > ol").forEach((el) => {
+        if (!el.textContent.trim() && !el.querySelector("img")) return;
+        if (/^H[1-4]$/.test(el.tagName)) {
+          const heading = document2.createElement(el.tagName.toLowerCase());
+          heading.textContent = el.textContent.replace(/\s+/g, " ").trim();
+          textCell.push(heading);
+        } else {
+          textCell.push(el);
+        }
+      });
+    });
+    const img = resolveImg3(element.querySelector(".image picture img") || element.querySelector(".image img"));
+    const cells = [[textCell.length ? textCell : "", img || ""]];
+    const block = WebImporter.Blocks.createBlock(document2, { name: "columns-media", cells });
+    element.replaceWith(block);
+  }
   function parse3(element, { document: document2 }) {
     if (element.matches(".image") && !element.querySelector(".richText")) {
       parseArticle(element, document2);
+      return;
+    }
+    if (element.querySelector(".product-callout-buy-now")) {
+      parseProduct(element, document2);
       return;
     }
     const textRoot = element.querySelector(".richText .richText-content") || element.querySelector(".richText");

@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "url": "https://www.otrivin.co.in/products/otrivin-plus-nasal-spray/",
+  "path": "products/otrivin-plus-nasal-spray",
+  "timestamp": "2026-12-07T09:46:34.354Z",
+  "title": "Otrivin Baby Saline Nasal Spray - Saline Nasal Spray for Babies",
+  "template": "product",
+  "blocks": [
+    "columns-media",
+    "accordion-divided"
+  ],
+  "importScript": "4aedaef68a49"
+}
